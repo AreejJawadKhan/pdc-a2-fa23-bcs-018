@@ -1,0 +1,8 @@
+model.pt
+metrics.json
+kaggle_out/
+ckpt_upload/
+batch_upload/
+train.txt
+test.txt
+__pycache__/
