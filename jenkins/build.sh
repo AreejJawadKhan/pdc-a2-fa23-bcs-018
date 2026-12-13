@@ -18,6 +18,7 @@ export KAGGLE_USERNAME KAGGLE_KEY
 
 wait_dataset_ready() {                         # $1 = owner/slug
   local deadline=$((SECONDS+3600)) s
+  sleep 30                                     # let the new version register before trusting "ready"
   while [ $SECONDS -lt $deadline ]; do
     s=$(kaggle datasets status "$1" 2>&1 || true); echo "dataset $1: $s"
     echo "$s" | grep -qi '^ready' && return 0
