@@ -20,7 +20,7 @@ sudo apt-get install -y jenkins
 
 # Kaggle CLI available to every user (Jenkins runs as user "jenkins")
 sudo python3 -m venv /opt/kaggle-venv
-sudo /opt/kaggle-venv/bin/pip install --quiet kaggle
+sudo /opt/kaggle-venv/bin/pip install --quiet kaggle six   # kaggle 2.2.5 imports six without declaring it
 sudo ln -sf /opt/kaggle-venv/bin/kaggle /usr/local/bin/kaggle
 
 # Let Jenkins use Docker, then restart it
